@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JS Display & Popup Practice</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+    button { margin: 6px 6px 6px 0; padding: 8px 14px; cursor: pointer; }
+    #output { margin-top: 16px; padding: 12px; border: 1px solid #ccc; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Popup Functions</h2>
+
+  <!-- Buttons to test each method -->
+  <button onclick="runConsole()">1. console.log()</button>
+  <button onclick="runDOM()">2. textContent & innerHTML</button>
+  <button onclick="runAlert()">3. alert()</button>
+  <button onclick="runConfirm()">4. confirm()</button>
+  <button onclick="runPrompt()">5. prompt()</button>
+  <button onclick="runDocWrite()">6. document.write() (Caution)</button>
+
+  <!-- Area where DOM output appears -->
+  <div id="output">Output will appear here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output");
+
+    // 1. Console Output
+    function runConsole() {
+      console.log("Hello! This is a normal log.");
+      console.warn("This is a warning message.");
+      console.error("This is an error message.");
+      outputBox.textContent = "Check your browser Console (F12) to see the logs!";
+    }
+
+    // 2. Updating HTML Elements (DOM)
+    function runDOM() {
+      // textContent treats tags as plain text
+      // innerHTML renders HTML tags
+      outputBox.innerHTML = "<strong>Updated via innerHTML!</strong> Current time: " + new Date().toLocaleTimeString();
+    }
+
+    // 3. Alert Popup
+    function runAlert() {
+      alert("This is an alert() popup box!");
+    }
+
+    // 4. Confirm Popup (Returns true or false)
+    function runConfirm() {
+      const answer = confirm("Do you want to continue?");
+      if (answer) {
+        outputBox.textContent = "You clicked OK (true).";
+      } else {
+        outputBox.textContent = "You clicked Cancel (false).";
+      }
+    }
+
+    // 5. Prompt Popup (Returns string or null)
+    function runPrompt() {
+      const userName = prompt("Enter your name:", "Amit");
+      if (userName === null) {
+        outputBox.textContent = "Prompt was cancelled (null).";
+      } else if (userName.trim() === "") {
+        outputBox.textContent = "You clicked OK without typing anything.";
+      } else {
+        outputBox.textContent = "Welcome, " + userName + "!";
+      }
+    }
+
+    // 6. document.write() - Overwrites the whole page if called after load
+    function runDocWrite() {
+      document.write("<h3>Page overwritten by document.write()!</h3><p>Refresh the page to go back.</p>");
+    }
+  </script>
+
+</body>
+</html>
