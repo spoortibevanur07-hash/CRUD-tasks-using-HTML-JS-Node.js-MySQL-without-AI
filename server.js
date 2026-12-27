@@ -3,35 +3,98 @@ const mysql = require("mysql2");
 const cors = require("cors");
 
 const app = express();
-app.use(express.json());
+
+// Middleware
 app.use(cors());
+app.use(express.json());
+
+// MySQL Connection
 const db = mysql.createConnection({
+
     host: "localhost",
     user: "root",
     password: "",
-    database: "CRUD Task"
-});
-db.connect((error)=>{if(error) {
-    console.log("error connected to database:",error);
-} else {
-    console.log("connected to mysql");
-}
+    database: "crud task"
+
 });
 
+// Database connection
+db.connect((error) => {
 
-app.listen(3000,() => {
-    console.log("Server running on http://localhost:3000");
+    if (error) {
+
+        console.error("Database connection failed:", error);
+
+    } else {
+
+        console.log("Connected to MySQL database successfully");
+
+    }
+
 });
 
-app.post("/register",(req,res) => {
-    const { FIRSTNAME,LASTNAME,email,password } = req.body;
-    const insql="INSERT INTO users (FIRSTNAME,LASTNAME,email,password) VALUES (?,?,?,?)";
+// Register API
+app.post("/register", (req, res) => {
 
-    db.query(insql,[FIRSTNAME,LASTNAME,email,password],(error,result)=>{
-        if(error) {
-        console.error("database error:",error);
-        return res.status(500).json({message:"database error"})
+    const { firstName, lastName, email, password } = req.body;
+
+    const insSql = `
+        INSERT INTO users
+        (firstName, lastName, email, password)
+        VALUES (?, ?, ?, ?)
+    `;
+
+    db.query(insSql, [firstName, lastName, email, password],
+        (error, result) => {
+
+            if (error) {
+
+                console.error("Database error:", error);
+
+                return res.status(500).json({
+                    message: "Database error"
+                });
+
+            }
+
+            return res.status(201).json({
+                message: "User registered successfully",
+                userId: result.insertId
+            });
+
+        });
+
+});
+
+// Retrieve users API
+app.get("/users", (req, res) => {
+
+    const selectSql = `
+        SELECT firstName, lastName, email
+        FROM users
+    `;
+
+    db.query(selectSql, (error, results) => {
+
+        if (error) {
+
+            console.error("Database error:", error);
+
+            return res.status(500).json({
+                message: "Could not retrieve users"
+            });
+
         }
-        res.json({message: user registrated successfully" });
+
+        return res.status(200).json(results);
+
     });
+
+});
+
+// Start server
+app.listen(3000, () => {
+
+    console.log("Server is running on http://localhost:3000");
+
 });
